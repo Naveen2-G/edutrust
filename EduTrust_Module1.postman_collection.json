@@ -1,0 +1,242 @@
+{
+  "info": {
+    "_postman_id": "edutrust-module1-collection-2026",
+    "name": "EduTrust Module 1 API Collection",
+    "description": "Postman Collection for EduTrust Module 1 — Multi-Institution, User & Access Management",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login - Super Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"superadmin@edutrust.edu\",\n  \"password\": \"{{seedSuperAdminPassword}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Login - Institution Admin (ABC)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@abc.edu\",\n  \"password\": \"{{seedInstitutionAdminPassword}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Login - Faculty (Alan Turing)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alan@abc.edu\",\n  \"password\": \"{{seedFacultyPassword}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Login - Student (Alice Smith)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice@abc.edu\",\n  \"password\": \"{{seedStudentPassword}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/auth/login", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login"] }
+          }
+        },
+        {
+          "name": "Get Authenticated User (me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/auth/me", "host": ["{{baseUrl}}"], "path": ["api", "auth", "me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/auth/logout", "host": ["{{baseUrl}}"], "path": ["api", "auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Super Admin",
+      "item": [
+        {
+          "name": "Get Platform Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/super-admin/stats", "host": ["{{baseUrl}}"], "path": ["api", "super-admin", "stats"] }
+          }
+        },
+        {
+          "name": "Get All Institutions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/super-admin/institutions?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["api", "super-admin", "institutions"] }
+          }
+        },
+        {
+          "name": "Create Institution",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Stanford University\",\n  \"code\": \"STAN004\",\n  \"email\": \"contact@stanford.edu\",\n  \"phone\": \"+1-650-723-2300\",\n  \"city\": \"Stanford\",\n  \"state\": \"CA\",\n  \"country\": \"USA\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/super-admin/institutions", "host": ["{{baseUrl}}"], "path": ["api", "super-admin", "institutions"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Institution Admin",
+      "item": [
+        {
+          "name": "Get Own Institution Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/institution", "host": ["{{baseUrl}}"], "path": ["api", "institution"] }
+          }
+        },
+        {
+          "name": "Update Institution Profile",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"+1-555-9988\",\n  \"address\": \"100 Updated Campus Way\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/institution", "host": ["{{baseUrl}}"], "path": ["api", "institution"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Departments",
+      "item": [
+        {
+          "name": "Get Departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/departments", "host": ["{{baseUrl}}"], "path": ["api", "departments"] }
+          }
+        },
+        {
+          "name": "Create Department",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Data Science & AI\",\n  \"code\": \"DSAI\",\n  \"description\": \"Department of Data Science\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/departments", "host": ["{{baseUrl}}"], "path": ["api", "departments"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Users",
+      "item": [
+        {
+          "name": "Get Institution Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/users?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["api", "users"] }
+          }
+        },
+        {
+          "name": "Create Faculty",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n \"fullName\": \"Dr. Claude Shannon\",\n \"email\": \"claude@abc.edu\",\n \"password\": \"{{seedFacultyPassword}}\",\n \"phone\": \"+1-555-3344\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/faculty", "host": ["{{baseUrl}}"], "path": ["api", "users", "faculty"] }
+          }
+        },
+        {
+          "name": "Create Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n \"fullName\": \"Grace Kelly\",\n \"email\": \"grace.kelly@abc.edu\",\n \"password\": \"{{seedStudentPassword}}\",\n \"phone\": \"+1-555-5566\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/users/student", "host": ["{{baseUrl}}"], "path": ["api", "users", "student"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Audit Logs",
+      "item": [
+        {
+          "name": "Get Audit Logs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/api/audit-logs?page=1&limit=15", "host": ["{{baseUrl}}"], "path": ["api", "audit-logs"] }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "seedSuperAdminPassword",
+      "value": ""
+    },
+    {
+      "key": "seedInstitutionAdminPassword",
+      "value": ""
+    },
+    {
+      "key": "seedFacultyPassword",
+      "value": ""
+    },
+    {
+      "key": "seedStudentPassword",
+      "value": ""
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Local Fabric network, generated identities, private keys, and local overrides
+.local/
+**/node_modules/
+**/dist/
+**/build/
+server/.env.fabric.local
+fabric/network/
+
+# Environment secrets and local backups
+.env
+.env.*
+!.env.example
+.env.backup-*
+
+# Backups and temporary files
+*.backup*
+*.bak
+*.tmp
+*.log
+*.before-*
+
+# Dependencies and generated Fabric material
+
+# Private keys
+**/*.key

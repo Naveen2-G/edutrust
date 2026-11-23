@@ -1,0 +1,32 @@
+﻿name: Fabric setup idempotency
+
+on:
+  push:
+    paths:
+      - 'scripts/fabric/setup-test-network.sh'
+      - 'scripts/fabric/test-setup-idempotency.sh'
+      - '.github/workflows/fabric-setup-idempotency.yml'
+  pull_request:
+    paths:
+      - 'scripts/fabric/setup-test-network.sh'
+      - 'scripts/fabric/test-setup-idempotency.sh'
+      - '.github/workflows/fabric-setup-idempotency.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repeated-setup-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test repeated setup with mocked Fabric commands
+        run: bash scripts/fabric/test-setup-idempotency.sh

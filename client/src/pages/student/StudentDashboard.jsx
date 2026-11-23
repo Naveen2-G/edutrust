@@ -1,0 +1,106 @@
+import React from 'react';
+import { useAuth } from '../../context/AuthContext';
+import { Card } from '../../components/common/Card';
+import { StatusBadge, RoleBadge } from '../../components/common/Badge';
+import { BookOpen, Building2, User, Award, ShieldCheck, Sparkles, FileText } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import api from '../../services/api';
+import { StudentAcademicHistory } from '../../components/academic/StudentAcademicHistory';
+
+export const StudentDashboard = () => {
+  const { user } = useAuth();
+  const [allocation, setAllocation] = useState({ enrollments: [], assignments: [] });
+
+  useEffect(() => {
+    api.get('/allocation/mine').then((response) => setAllocation(response.data.data || { enrollments: [], assignments: [] })).catch(() => {});
+  }, []);
+
+  if (!user) return null;
+
+  const futureFeatures = [
+    { name: 'Academic Records', desc: 'Module 3: Complete semester transcript & grades', icon: FileText },
+    { name: 'Attendance Ledger', desc: 'Module 6: Verified attendance logs with provenance', icon: ShieldCheck },
+    { name: 'Certificates & Credentials', desc: 'Module 5: Cryptographically verifiable certificates', icon: Award },
+    { name: 'Academic Early Warning', desc: 'Module 8: Performance risk indicators', icon: Sparkles }
+  ];
+
+  return (
+    <div className="space-y-6">
+      {/* Header Banner */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+        <div>
+          <h1 className="text-2xl font-black text-slate-100 tracking-tight">Student Portal</h1>
+          <p className="text-xs text-slate-400 mt-1">Welcome, {user.fullName}</p>
+        </div>
+        <RoleBadge role={user.role} />
+      </div>
+
+      {/* Student Affiliation Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <Card title="Enrolled Institution" subtitle="Tenant Isolation Scope">
+          <div className="flex items-center gap-3">
+            <div className="p-3 rounded-2xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              <Building2 className="w-6 h-6" />
+            </div>
+            <div>
+              <h4 className="text-base font-bold text-slate-100">{user.institutionId?.name || 'Academic Institution'}</h4>
+              <p className="text-xs text-slate-400">Code: <span className="font-mono text-brand-300 font-bold">{user.institutionId?.code || 'INST'}</span></p>
+            </div>
+          </div>
+          <div className="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-300">
+            <span>Department: <span className="font-semibold text-slate-100">{user.departmentId?.name || 'General Academic'}</span></span>
+            <StatusBadge status={user.status} />
+          </div>
+        </Card>
+
+        <Card title="My Profile Credentials" subtitle="Personal details">
+          <div className="space-y-2 text-xs text-slate-300">
+            <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <span className="text-slate-400">Student Name</span>
+              <span className="font-semibold">{user.fullName}</span>
+            </div>
+            <div className="flex justify-between py-1 border-b border-slate-800/60">
+              <span className="text-slate-400">Registered Email</span>
+              <span className="font-semibold">{user.email}</span>
+            </div>
+            <div className="flex justify-between py-1">
+              <span className="text-slate-400">Contact Phone</span>
+              <span className="font-semibold">{user.phone || 'Not provided'}</span>
+            </div>
+          </div>
+        </Card>
+      </div>
+
+      {/* Upcoming Modules */}
+      <Card title="Current academic allocation" subtitle="Subjects and faculty for your active enrollment">
+        {allocation.enrollments.length === 0 ? <p className="text-sm text-slate-400">No active enrollment is available.</p> : <div className="space-y-2 text-sm"><p className="text-slate-300">Section: <strong>{allocation.enrollments[0].sectionId?.code}</strong></p>{allocation.assignments.map((assignment) => <div key={assignment._id} className="flex justify-between border-b border-slate-800 py-2"><span>{assignment.subjectId?.code} — {assignment.subjectId?.name}</span><span className="text-slate-400">{assignment.facultyId?.fullName}</span></div>)}</div>}
+      </Card>
+
+      {/* Multi-Semester Academic History & Transcript */}
+      <StudentAcademicHistory studentId={user._id || user.id} />
+
+      <div>
+        <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-3">Future Academic Modules</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {futureFeatures.map((feat, idx) => {
+            const Icon = feat.icon;
+            return (
+              <div key={idx} className="rounded-xl bg-slate-900/60 border border-slate-800/80 p-4 space-y-2 opacity-75">
+                <div className="flex items-center justify-between">
+                  <div className="p-2 rounded-lg bg-slate-800 text-slate-400">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700">
+                    Module 2+
+                  </span>
+                </div>
+                <h4 className="text-sm font-bold text-slate-200">{feat.name}</h4>
+                <p className="text-xs text-slate-400">{feat.desc}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+};
