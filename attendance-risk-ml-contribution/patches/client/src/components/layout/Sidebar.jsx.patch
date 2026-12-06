@@ -1,0 +1,68 @@
+diff --git a/client/src/components/layout/Sidebar.jsx b/client/src/components/layout/Sidebar.jsx
+index 45ffc20..d798e5e 100644
+--- a/client/src/components/layout/Sidebar.jsx
++++ b/client/src/components/layout/Sidebar.jsx
+@@ -63,6 +63,7 @@ export const Sidebar = () => {
+     { label: 'Dashboard', path: '/super-admin/dashboard', icon: LayoutDashboard },
+     { label: 'Institutions', path: '/super-admin/institutions', icon: Building2 },
+     { label: 'Academic Structure', path: '/super-admin/academic-structure', icon: Layers },
++    { label: 'ML Comparison', path: '/super-admin/ml-comparison', icon: GitCompare },
+     { label: 'Users', path: '/super-admin/users', icon: Users },
+     { label: 'System Activity', path: '/super-admin/activity', icon: Activity },
+     { label: 'Settings', path: '/super-admin/settings', icon: Settings },
+@@ -80,6 +81,7 @@ export const Sidebar = () => {
+     { label: 'Assessment Results', path: '/admin/assessment-results', icon: ClipboardList },
+     { label: 'Participation', path: '/admin/participation', icon: UserCheck },
+     { label: 'Academic Records', path: '/admin/academic-records', icon: FileCheck },
++    { label: 'ML Comparison', path: '/admin/ml-comparison', icon: GitCompare },
+     { label: 'Activity Audit', path: '/admin/activity', icon: Activity },
+     { label: 'Profile', path: '/admin/profile', icon: User }
+   ];
+@@ -100,10 +102,9 @@ export const Sidebar = () => {
+   ];
+ 
+   const adminFutureNav = [
+-    { label: 'Academic Records', icon: FileCheck },
+-    { label: 'Verification', icon: ShieldAlert },
+-    { label: 'Conflicts', icon: GitCompare },
+-    { label: 'Analytics', icon: TrendingUp }
++    { label: 'Cryptographic Verification', icon: ShieldAlert },
++    { label: 'Schedule Conflicts AI', icon: GitCompare },
++    { label: 'Predictive Analytics', icon: TrendingUp }
+   ];
+ 
+   const facultyNav = [
+@@ -117,16 +118,13 @@ export const Sidebar = () => {
+     { label: 'Assessments', path: '/faculty/assessments', icon: FileCheck },
+     { label: 'Assessment Results', path: '/faculty/assessment-results', icon: ClipboardList },
+     { label: 'Participation', path: '/faculty/participation', icon: UserCheck },
++    { label: 'ML Comparison', path: '/faculty/ml-comparison', icon: GitCompare },
+     { label: 'Profile', path: '/faculty/profile', icon: User }
+   ];
+ 
+   const facultyFutureNav = [
+-    { label: 'Academic Records', icon: FileCheck },
+-    { label: 'Attendance', icon: Activity },
+-    { label: 'Assessments', icon: BookOpen },
+-    { label: 'Offline Sync', icon: Layers },
+-    { label: 'Conflicts', icon: GitCompare },
+-    { label: 'Risk Analysis', icon: TrendingUp }
++    { label: 'Offline Sync Capture', icon: Layers },
++    { label: 'Timetable Conflicts', icon: GitCompare }
+   ];
+ 
+   const studentNav = [
+@@ -144,11 +142,8 @@ export const Sidebar = () => {
+   ];
+ 
+   const studentFutureNav = [
+-    { label: 'Academic Records', icon: FileCheck },
+-    { label: 'Attendance', icon: Activity },
+-    { label: 'Assessments', icon: BookOpen },
+-    { label: 'Certificates', icon: Award },
+-    { label: 'Risk Information', icon: Sparkles }
++    { label: 'Blockchain Certificates', icon: Award },
++    { label: 'Credential Provenance', icon: Sparkles }
+   ];
+ 
+   let currentNav = [];

@@ -1,0 +1,9 @@
+diff --git a/server/models/User.js b/server/models/User.js
+index 1d3d78a..ddd49b3 100644
+--- a/server/models/User.js
++++ b/server/models/User.js
+@@ -118,3 +118,4 @@ userSchema.set('toJSON', {
+ });
+ 
+ export const User = mongoose.model('User', userSchema);
++export default User;

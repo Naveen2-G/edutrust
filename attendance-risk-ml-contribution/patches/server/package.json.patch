@@ -1,0 +1,25 @@
+diff --git a/server/package.json b/server/package.json
+index e9a9f48..a2c5e7c 100644
+--- a/server/package.json
++++ b/server/package.json
+@@ -7,7 +7,20 @@
+   "scripts": {
+     "start": "node server.js",
+     "dev": "node --watch server.js",
++    "seed": "node seed/seed.js",
+     "seed:demo": "node seed/seed-demo.js",
++    "seed:risk": "node seed/seed-risk-data.js",
++    "test:risk": "node tests/riskPrediction.test.js",
++    "test:hybrid": "node tests/hybridRisk.test.js",
++    "test:ml-fallback": "node tests/mlFallback.test.js",
++    "test:ml-comparison": "node tests/multiModelMlIntegration.test.js",
++    "test:warnings": "node tests/earlyWarning.test.js",
++    "test:phase3-refinements": "node tests/phase3Refinements.test.js",
++    "test:interventions": "node tests/intervention.test.js",
++    "test:warning-security": "node tests/warningSecurity.test.js",
++    "test:recalculation": "node tests/riskRecalculation.test.js",
++    "test:e2e": "node tests/e2eAcceptance.test.js",
++    "test:live-acceptance": "node tests/liveDynamicAcceptance.js",
+     "test:security": "node tests/multiTenancy.test.js",
+     "test:csv-import": "node tests/csvUserImport.test.js",
+     "test:academic": "node tests/academicStructure.test.js",
