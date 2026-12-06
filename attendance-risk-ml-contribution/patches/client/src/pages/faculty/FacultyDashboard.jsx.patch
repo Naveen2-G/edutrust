@@ -1,0 +1,81 @@
+diff --git a/client/src/pages/faculty/FacultyDashboard.jsx b/client/src/pages/faculty/FacultyDashboard.jsx
+index c47c73d..37ce278 100644
+--- a/client/src/pages/faculty/FacultyDashboard.jsx
++++ b/client/src/pages/faculty/FacultyDashboard.jsx
+@@ -5,22 +5,33 @@ import { StatusBadge, RoleBadge } from '../../components/common/Badge';
+ import { GraduationCap, Building2, BookOpen, Layers, Sparkles, FileCheck, Activity, ShieldCheck } from 'lucide-react';
+ import { useEffect, useState } from 'react';
+ import api from '../../services/api';
++import { AtRiskStudents } from '../../components/earlyWarning/AtRiskStudents';
+ 
+ export const FacultyDashboard = () => {
+-  const { user } = useAuth();
++  const { user, updateUser } = useAuth();
+   const [allocation, setAllocation] = useState({ assignments: [], enrollments: [] });
+ 
+   useEffect(() => {
+-    api.get('/allocation/mine').then((response) => setAllocation(response.data.data || { assignments: [], enrollments: [] })).catch(() => {});
++    api.get('/allocation/mine')
++      .then((response) => setAllocation(response.data.data || { assignments: [], enrollments: [] }))
++      .catch(() => {});
++
++    // Ensure full institution and department details are loaded if not populated
++    if (user && (!user.institutionId?.name || !user.departmentId?.name)) {
++      api.get('/auth/me').then((res) => {
++        if (res.data?.success && res.data?.data) {
++          updateUser(res.data.data);
++        }
++      }).catch(() => {});
++    }
+   }, []);
+ 
+   if (!user) return null;
+ 
+   const futureModules = [
+-    { name: 'Student Academic Records', desc: 'Module 3: View & log student grade records', icon: FileCheck },
+-    { name: 'Attendance Capture', desc: 'Module 6: Offline-first class attendance records', icon: Activity },
+-    { name: 'Continuous Assessments', desc: 'Module 3: Midterms & assignment provenance', icon: BookOpen },
+-    { name: 'ML Early-Warning Risk', desc: 'Module 8: Random Forest student risk prediction', icon: Sparkles }
++    { name: 'Offline Sync Mode', desc: 'Module 6: Offline-first attendance sync when disconnected', icon: Activity },
++    { name: 'Automated Timetable Optimizer', desc: 'AI-assisted schedule conflict resolution', icon: Sparkles },
++    { name: 'Cryptographic Provenance', desc: 'Cryptographic tamper-evidence for historical grades', icon: ShieldCheck }
+   ];
+ 
+   return (
+@@ -72,9 +83,34 @@ export const FacultyDashboard = () => {
+         </Card>
+       </div>
+ 
+-      {/* Reserved Future EduTrust Modules */}
++      {/* At-Risk Students Requiring Attention */}
++      <AtRiskStudents />
++
++      {/* Current Teaching Allocation */}
+       <Card title="Current teaching allocation" subtitle="Students are limited to your assigned sections">
+-        {allocation.assignments.length === 0 ? <p className="text-sm text-slate-400">No subject allocations are active yet.</p> : <div className="grid gap-2">{allocation.assignments.map((assignment) => <div key={assignment._id} className="flex items-center justify-between border-b border-slate-800 py-2 text-sm"><span>{assignment.subjectId?.code} — {assignment.subjectId?.name}</span><span className="text-slate-400">{assignment.sectionId?.code} · {allocation.enrollments.filter((enrollment) => enrollment.sectionId?.toString() === assignment.sectionId?._id?.toString()).length} students</span></div>)}</div>}
++        {allocation.assignments.length === 0 ? (
++          <p className="text-sm text-slate-400">No subject allocations are active yet.</p>
++        ) : (
++          <div className="grid gap-2">
++            {allocation.assignments.map((assignment) => {
++              const targetSecId = (assignment.sectionId?._id || assignment.sectionId)?.toString();
++              const uniqueStudents = new Set(
++                allocation.enrollments
++                  .filter((e) => (e.sectionId?._id || e.sectionId)?.toString() === targetSecId)
++                  .map((e) => (e.studentId?._id || e.studentId)?.toString())
++                  .filter(Boolean)
++              );
++              return (
++                <div key={assignment._id} className="flex items-center justify-between border-b border-slate-800 py-2 text-sm">
++                  <span>{assignment.subjectId?.code} — {assignment.subjectId?.name}</span>
++                  <span className="text-slate-400 font-mono text-xs">
++                    {assignment.sectionId?.name || assignment.sectionId?.code || 'Section'} · {uniqueStudents.size} students
++                  </span>
++                </div>
++              );
++            })}
++          </div>
++        )}
+       </Card>
+ 
+       <div>
